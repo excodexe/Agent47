@@ -14,6 +14,7 @@ All notable, verified milestones and documentation changes are recorded here in 
 - Installed **Hermes Agent `v1.1.2` (`2026.9.24`, `d8778557d325`, `stable`)** natively to `D:\Hermes` (`D:\Hermes\bin\hermes.exe`, added to user `PATH`) with `-SkipBrowser -SkipComputerUse -NoGatewayService -NonInteractive`.
 
 #### Verified
+- Signed in as `excodexe` and pushed `main` (`a6fa8e3..d8ce291`) to `https://github.com/excodexe/Agent47.git` (`origin/main` tracking configured).
 - First install run failed only at the final wheel download (`google-api-python-client`) due to a brief DNS hiccup on `files.pythonhosted.org`; resumed cleanly from stage `python-deps` → `config` → `products` → `complete` (exit code `0`).
 - `hermes doctor` passed core checks: Python `3.14.9` (isolated), SQLite `3.53.1`, OpenAI SDK `2.54.0`, `config.yaml` (v61), `.env`, `SOUL.md`, `memories/`, `cron/`, `sessions/`, `logs/`, 43 bundled skills, 4 default plugins (`google`, `hermes-mobile-app-connector`, `qqbot`, `weixin`), 0 security advisories.
 - Disk footprint verified: `D:\Hermes` = **3.36 GB** (`3,445 MB`). Free space: **`D:` 59.80 GB**, **`C:` 27.61 GB**, **`F:` 804.96 GB**.

@@ -15,7 +15,7 @@
 - [x] Hermes Agent vs. OpenClaw comparison and Hermes memory/skills layout researched.
 - [x] Installation checklist and hardware risk register created ([docs/INSTALLATION_CHECKLIST.md](docs/INSTALLATION_CHECKLIST.md)).
 - [x] Pre-Phase 1 decisions confirmed (`ADR-002`: Native Windows, `ADR-003`: Google Gemini API free tier → OpenRouter later, `ADR-006`: `D:` for critical files / `F:` for external storage & backups, private GitHub repo planned).
-- [x] Strict `.gitignore` created and local Git repository initialized (`main` branch, `core.longpaths=true`), initial commit `a6fa8e3`, remote `origin` set to `https://github.com/excodexe/Agent47.git`. *(Push blocked by cached credential mismatch: `weworksoftware` vs. `excodexe`.)*
+- [x] Strict `.gitignore` created and local Git repository initialized (`main` branch, `core.longpaths=true`), committed, and **pushed to `https://github.com/excodexe/Agent47.git`** (`main` tracking `origin/main`).
 - [x] Created external storage folders: `F:\ORBIT_Backups\` and `F:\ORBIT_Data\`.
 - [x] **Hermes Agent `v1.1.2` (`d8778557d325`, `stable`) installed natively to `D:\Hermes`** (`D:\Hermes\bin\hermes.exe`, added to user `PATH`) with `-SkipBrowser -SkipComputerUse -NoGatewayService`.
 - [x] Verified with `hermes doctor`: Python `3.14.9`, SQLite `3.53.1`, OpenAI SDK `2.54.0`, `config.yaml` (v61), `.env`, `SOUL.md`, `memories/`, `cron/`, `sessions/`, `logs/`, 43 bundled skills, 0 active security advisories.
@@ -75,7 +75,7 @@
 - [x] **Cloud LLM provider (`ADR-003`):** Start with **Google Gemini API** (free tier/credits), migrate to **OpenRouter** later when needed.
 - [x] **Version control:** Connect a **private** GitHub repository to push updates (`.gitignore` + local `git init` ready).
 - [x] **Hermes Agent install:** Installed `v1.1.2` (`d8778557d325`) natively at `D:\Hermes`.
-- [ ] **GitHub push (user action):** Fix Windows Credential Manager mismatch (`weworksoftware` cached vs. `excodexe` repo owner), then `git push -u origin main`.
+- [x] **GitHub push:** Connected as `excodexe` and pushed `main` to `https://github.com/excodexe/Agent47.git`.
 - [ ] **Gemini API setup (user action — keep secret local!):** Run `hermes setup` or `hermes model` in a new PowerShell window to configure `GEMINI_API_KEY` in `D:\Hermes\.env`.
 - [ ] **Telegram gateway setup (user action):** Create bot via `@BotFather`, note your numeric Telegram user ID, install Telegram extra if prompted (`python-telegram-bot` was reported missing by `hermes doctor`), and run `hermes gateway setup`.
 
@@ -83,7 +83,6 @@
 
 ## 6. Unresolved Items
 
-- GitHub push returns `403 Permission denied to weworksoftware` for `excodexe/Agent47.git` — needs credential switch to `excodexe`.
 - `hermes doctor` notes `D:\Hermes\cache\pnpm\` (~3.8 GB reported; total `D:\Hermes` measured `3.36 GB` due to hardlinks) outside automatic cache pruner — harmless with 59.80 GB free on `D:`, can revisit if disk gets tight.
 - `python-telegram-bot` optional package is not installed yet — needed when setting up the Telegram gateway.
 - `web` & `ui-tui` npm workspaces each report 1 high upstream dependency vulnerability (upstream lockfile fix required; tracked for future `hermes update`).

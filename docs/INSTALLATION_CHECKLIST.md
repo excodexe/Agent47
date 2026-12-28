@@ -17,7 +17,7 @@
 - [ ] **4. Configure Git & Private GitHub Repo**
   - [x] Run `git config --global core.longpaths true`.
   - [x] Create strict `.gitignore` and initialize local Git repository in `d:\Anti gravity\Agent 47 - Orbit`.
-  - [ ] Create a **private** GitHub repo (e.g., `orbit-assistant`) and push initial commit.
+  - [x] Created **private** GitHub repo (`https://github.com/excodexe/Agent47.git`) and pushed `main`.
 - [x] **5. Choose initial cloud LLM provider (`ADR-003`)**
   - [x] **Google Gemini API** (free tier/credits first; shift to **OpenRouter** later when needed).
 - [x] **6. Create backup & external storage folders on `F:`**
