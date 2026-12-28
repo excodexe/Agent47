@@ -1,0 +1,50 @@
+# ORBIT — Changelog
+
+All notable, verified milestones and documentation changes are recorded here in reverse chronological order.
+
+---
+
+## [Unreleased] — Phase 0 Complete
+
+### `2026-12-28` — Pre-Phase 1 Decisions Confirmed & Git Initialized
+
+#### Added
+- Created strict [.gitignore](.gitignore) blocking `.env`, API keys, tokens, SQLite DBs, logs, caches, virtualenvs, and large binaries.
+- Configured `git config --global core.longpaths true` and initialized local Git repository (`main` branch).
+
+#### Updated
+- Confirmed decisions in [DECISIONS.md](DECISIONS.md), [PROJECT_STATUS.md](PROJECT_STATUS.md), and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md):
+  - `ADR-002`: **Option A — Native Windows**.
+  - `ADR-003`: **Google Gemini API** (free tier first) → **OpenRouter** later.
+  - `ADR-006`: **`D:`** (`28.28 GB` free, up from `2.28 GB`) for essential/live files; **`F:`** (`804.96 GB` free, WD Elements USB HDD) for everything else (heavy files, archives, backups).
+- Re-verified DNS resolution for `github.com`, `raw.githubusercontent.com`, `hermes-agent.nousresearch.com`, and `generativelanguage.googleapis.com` (all reachable).
+
+---
+
+### `2026-12-28` — Initial Workspace Setup & Environment Audit
+
+#### Added
+- Created core project documentation files:
+  - [README.md](README.md)
+  - [MASTER_CONTEXT.md](MASTER_CONTEXT.md)
+  - [PROJECT_STATUS.md](PROJECT_STATUS.md)
+  - [DECISIONS.md](DECISIONS.md)
+  - [CHANGELOG.md](CHANGELOG.md)
+- Created detailed technical architecture document: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- Created tailored installation checklist: [docs/INSTALLATION_CHECKLIST.md](docs/INSTALLATION_CHECKLIST.md).
+
+#### Verified (Read-Only Inspection)
+- Confirmed workspace `d:\Anti gravity\Agent 47 - Orbit` was empty.
+- Verified real hardware (correcting two original assumptions):
+  - **RAM:** `23.41 GB` usable (24 GB physical; ~5.17 GB free during check), not 16 GB.
+  - **Storage:** 476.94 GB internal NVMe SSD split into `C:` (27.90 GB free) and `D:` (**2.28 GB free** — critical constraint), plus external USB SSD `E:` (44.11 GB free) and external USB HDD `G:` (578.67 GB free).
+  - **OS:** Windows 11 Home Insider Preview Single Language (Build `26320`).
+  - **CPU:** AMD Ryzen 7 5800HS (8C / 16T).
+  - **GPU:** NVIDIA GeForce GTX 1650 (4096 MiB VRAM, Driver `621.47`, CUDA UMD `13.5`, 65°C idle).
+- Verified software baseline: Python `3.13.5`, pip `25.2`, Git `2.54.0`, Node `v22.16.0`, npm `11.12.1`, VS Code `1.141.0`, Winget `v1.30.320`, WSL `2.5.9.0` (no Linux distro installed). Confirmed `uv`, `gh`, `pnpm`, `docker`, `ollama`, and `pwsh` are not installed.
+- Researched Hermes Agent architecture (`SOUL.md`, `memories/USER.md`, `memories/MEMORY.md`, `skills/*/SKILL.md`, `state.db` SQLite + FTS5, `config.yaml`, `.env`, cron scheduler, Telegram gateway) and compared against OpenClaw.
+
+#### Not Changed (By Design)
+- Did **not** install Hermes Agent, WSL distributions, Ollama, Docker, n8n, or packages.
+- Did **not** create API keys, Telegram bots, Git commits, or external accounts.
+- Waiting for user confirmation on `ADR-002` (Native Windows vs. WSL2), disk-space cleanup plan, and cloud provider choice.
