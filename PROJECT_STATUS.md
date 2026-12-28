@@ -1,7 +1,7 @@
 # ORBIT — Project Status
 
-> **Current Phase:** Pre-Phase 1 — Decisions Confirmed (Ready for GitHub & Hermes Install Approval)
-> **Next Milestone:** Review & run Hermes Native Windows installer + connect private GitHub repo + configure Gemini API
+> **Current Phase:** Phase 1 — Basic AI Assistant (Hermes Installed; Awaiting Gemini API + Telegram Setup)
+> **Next Milestone:** Configure Google Gemini API key + Telegram Bot token (run locally by user) & test conversation + restart
 > **Last Verified:** `2026-12-28`
 
 ---
@@ -15,7 +15,10 @@
 - [x] Hermes Agent vs. OpenClaw comparison and Hermes memory/skills layout researched.
 - [x] Installation checklist and hardware risk register created ([docs/INSTALLATION_CHECKLIST.md](docs/INSTALLATION_CHECKLIST.md)).
 - [x] Pre-Phase 1 decisions confirmed (`ADR-002`: Native Windows, `ADR-003`: Google Gemini API free tier → OpenRouter later, `ADR-006`: `D:` for critical files / `F:` for external storage & backups, private GitHub repo planned).
-- [x] Strict `.gitignore` created and local Git repository initialized (`main` branch, `core.longpaths=true`).
+- [x] Strict `.gitignore` created and local Git repository initialized (`main` branch, `core.longpaths=true`), initial commit `a6fa8e3`, remote `origin` set to `https://github.com/excodexe/Agent47.git`. *(Push blocked by cached credential mismatch: `weworksoftware` vs. `excodexe`.)*
+- [x] Created external storage folders: `F:\ORBIT_Backups\` and `F:\ORBIT_Data\`.
+- [x] **Hermes Agent `v1.1.2` (`d8778557d325`, `stable`) installed natively to `D:\Hermes`** (`D:\Hermes\bin\hermes.exe`, added to user `PATH`) with `-SkipBrowser -SkipComputerUse -NoGatewayService`.
+- [x] Verified with `hermes doctor`: Python `3.14.9`, SQLite `3.53.1`, OpenAI SDK `2.54.0`, `config.yaml` (v61), `.env`, `SOUL.md`, `memories/`, `cron/`, `sessions/`, `logs/`, 43 bundled skills, 0 active security advisories.
 
 ---
 
@@ -24,7 +27,7 @@
 | Phase | Goal | Deliverable | Status |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Environment verification | Verified system baseline & docs | **Complete** |
-| **Phase 1** | Basic AI assistant | Hermes + cloud LLM + Telegram bot working & restartable | **Pending approval** |
+| **Phase 1** | Basic AI assistant | Hermes + cloud LLM + Telegram bot working & restartable | **In progress** (Hermes installed; API key + Telegram pending) |
 | **Phase 2** | Memory | ORBIT Markdown KB + Hermes memory sync + SQLite where needed | Not started |
 | **Phase 3** | Tasks & reminders | Deadlines, priorities, cron reminders, daily brief, weekly review | Not started |
 | **Phase 4** | Skills | Custom ORBIT `SKILL.md` skills, GitHub/doc research workflows | Not started |
@@ -40,11 +43,11 @@
 - **CPU:** AMD Ryzen 7 5800HS (8C / 16T)
 - **RAM:** 23.41 GB usable (~5.17 GB free during audit; ~18.24 GB occupied by normal background usage)
 - **GPU:** NVIDIA GeForce GTX 1650 — 4096 MiB VRAM (Driver `621.47`, CUDA UMD `13.5`, 65°C idle)
-- **Drives (Re-verified `2026-12-28` after cleanup & connecting `F:`):**
-  - `C:` NVMe SSD (OS) — **27.84 GB free** / 238.10 GB
-  - `D:` NVMe SSD (Workspace) — **28.28 GB free** / 215.64 GB *(freed up from 2.28 GB!)*
+- **Drives (Re-verified `2026-12-28` after Hermes install):**
+  - `C:` NVMe SSD (OS) — **27.61 GB free** / 238.10 GB
+  - `D:` NVMe SSD (Workspace + `D:\Hermes`) — **59.80 GB free** / 215.64 GB *(Hermes occupies `3.36 GB`)*
   - `E:` USB SSD (`cablet MD202`) — **44.11 GB free** / 232.20 GB
-  - `F:` USB HDD (`WD Elements 25A2`) — **804.96 GB free** / 931.48 GB *(primary external overflow & backup target)*
+  - `F:` USB HDD (`WD Elements 25A2`) — **804.96 GB free** / 931.48 GB *(`F:\ORBIT_Backups\`, `F:\ORBIT_Data\` ready)*
   - `G:` USB HDD (`WD Elements 2621`) — **548.71 GB free** / 931.48 GB *(secondary external HDD)*
 - **Tools installed:** Python `3.13.5`, pip `25.2`, Git `2.54.0`, Node `v22.16.0`, npm `11.12.1`, VS Code `1.141.0`, WSL engine `2.5.9.0` (no distro installed), Winget `v1.30.320`, `curl`.
 - **Tools missing:** `uv`, `gh`, `pnpm`, `docker`, `ollama`, PowerShell 7 (`pwsh`), WSL Linux distro.
@@ -71,11 +74,17 @@
 - [x] **Storage plan (`ADR-006`):** Keep only essential/live internal files on **`D:`** (28.28 GB free); store heavy files, archives, and backups on external drive **`F:`** (804.96 GB free).
 - [x] **Cloud LLM provider (`ADR-003`):** Start with **Google Gemini API** (free tier/credits), migrate to **OpenRouter** later when needed.
 - [x] **Version control:** Connect a **private** GitHub repository to push updates (`.gitignore` + local `git init` ready).
-- [ ] **Remaining approval:** Confirm running the reviewed Hermes `install.ps1` script (installing runtime to **`D:\Hermes`** or default `%LOCALAPPDATA%\hermes` on `C:`), create the private GitHub repo, and create Gemini API key + Telegram bot token.
+- [x] **Hermes Agent install:** Installed `v1.1.2` (`d8778557d325`) natively at `D:\Hermes`.
+- [ ] **GitHub push (user action):** Fix Windows Credential Manager mismatch (`weworksoftware` cached vs. `excodexe` repo owner), then `git push -u origin main`.
+- [ ] **Gemini API setup (user action — keep secret local!):** Run `hermes setup` or `hermes model` in a new PowerShell window to configure `GEMINI_API_KEY` in `D:\Hermes\.env`.
+- [ ] **Telegram gateway setup (user action):** Create bot via `@BotFather`, note your numeric Telegram user ID, install Telegram extra if prompted (`python-telegram-bot` was reported missing by `hermes doctor`), and run `hermes gateway setup`.
 
 ---
 
 ## 6. Unresolved Items
 
-- Exact version of Hermes Agent runtime behavior on Native Windows vs. WSL2 (to be verified live once installation path is approved).
-- Verify whether the user has an existing OpenRouter, Gemini, OpenAI, or Telegram account/bot token (never store secrets in this file).
+- GitHub push returns `403 Permission denied to weworksoftware` for `excodexe/Agent47.git` — needs credential switch to `excodexe`.
+- `hermes doctor` notes `D:\Hermes\cache\pnpm\` (~3.8 GB reported; total `D:\Hermes` measured `3.36 GB` due to hardlinks) outside automatic cache pruner — harmless with 59.80 GB free on `D:`, can revisit if disk gets tight.
+- `python-telegram-bot` optional package is not installed yet — needed when setting up the Telegram gateway.
+- `web` & `ui-tui` npm workspaces each report 1 high upstream dependency vulnerability (upstream lockfile fix required; tracked for future `hermes update`).
+- Set `HERMES_HOME=D:\Hermes` permanently as a User environment variable (verify in a new terminal whether `hermes` automatically targets `D:\Hermes`).

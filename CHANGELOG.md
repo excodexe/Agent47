@@ -6,6 +6,25 @@ All notable, verified milestones and documentation changes are recorded here in 
 
 ## [Unreleased] — Phase 0 Complete
 
+### `2026-12-28` — Phase 1 Step 1: Hermes Agent v1.1.2 Installed
+
+#### Added
+- Created external folders `F:\ORBIT_Backups\` and `F:\ORBIT_Data\`.
+- Committed initial Phase 0 docs locally (`a6fa8e3`) and added remote `origin` (`https://github.com/excodexe/Agent47.git`).
+- Installed **Hermes Agent `v1.1.2` (`2026.9.24`, `d8778557d325`, `stable`)** natively to `D:\Hermes` (`D:\Hermes\bin\hermes.exe`, added to user `PATH`) with `-SkipBrowser -SkipComputerUse -NoGatewayService -NonInteractive`.
+
+#### Verified
+- First install run failed only at the final wheel download (`google-api-python-client`) due to a brief DNS hiccup on `files.pythonhosted.org`; resumed cleanly from stage `python-deps` → `config` → `products` → `complete` (exit code `0`).
+- `hermes doctor` passed core checks: Python `3.14.9` (isolated), SQLite `3.53.1`, OpenAI SDK `2.54.0`, `config.yaml` (v61), `.env`, `SOUL.md`, `memories/`, `cron/`, `sessions/`, `logs/`, 43 bundled skills, 4 default plugins (`google`, `hermes-mobile-app-connector`, `qqbot`, `weixin`), 0 security advisories.
+- Disk footprint verified: `D:\Hermes` = **3.36 GB** (`3,445 MB`). Free space: **`D:` 59.80 GB**, **`C:` 27.61 GB**, **`F:` 804.96 GB**.
+
+#### Known Issues / Pending User Actions
+- `git push -u origin main` returned `403` (cached GitHub credential belongs to `weworksoftware`, repo is under `excodexe`).
+- `D:\Hermes\.env` has no API key yet — ready for user to enter `GEMINI_API_KEY` locally.
+- `python-telegram-bot` optional package not installed yet (needed for Telegram gateway).
+
+---
+
 ### `2026-12-28` — Pre-Phase 1 Decisions Confirmed & Git Initialized
 
 #### Added

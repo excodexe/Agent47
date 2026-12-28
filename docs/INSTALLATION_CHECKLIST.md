@@ -20,26 +20,18 @@
   - [ ] Create a **private** GitHub repo (e.g., `orbit-assistant`) and push initial commit.
 - [x] **5. Choose initial cloud LLM provider (`ADR-003`)**
   - [x] **Google Gemini API** (free tier/credits first; shift to **OpenRouter** later when needed).
-- [ ] **6. Create backup & external storage folders on `F:`**
-  - [ ] Create `F:\ORBIT_Backups\` and `F:\ORBIT_Data\` (approved when user confirms).
+- [x] **6. Create backup & external storage folders on `F:`**
+  - [x] Created `F:\ORBIT_Backups\` and `F:\ORBIT_Data\`.
 
 ---
 
 ## B. Phase 1 Installation — Basic AI Assistant
 
-> **Do NOT run these commands until Section A decisions are confirmed.**
-
-### Step 1: Install Hermes Agent
-- **If Option A (Native Windows):**
-  - [ ] Review the official installer script first before executing (`https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1`).
-  - [ ] Check whether installer writes under `%LOCALAPPDATA%\hermes` (on `C:`) and manages its own `uv` + Python 3.11+ environment (avoiding conflicts with system Python `3.13.5`).
-  - [ ] Verify installation: `hermes --version` and `hermes doctor`.
-- **If Option B (WSL2 Ubuntu):**
-  - [ ] Create `%UserProfile%\.wslconfig` capping RAM (`memory=4GB`, `processors=4`) to protect host RAM.
-  - [ ] Install Ubuntu (`wsl --install -d Ubuntu-22.04`) and reboot.
-  - [ ] Run official `install.sh` inside Ubuntu, reload shell (`source ~/.bashrc`).
-  - [ ] Verify installation: `hermes --version` and `hermes doctor`.
-  - [ ] Note: Disable Windows Fast Startup if WSL2 clock drift/socket issues appear after sleep.
+### Step 1: Install Hermes Agent *(Complete!)*
+- [x] Inspected official `install.ps1` script from `hermes-agent.nousresearch.com`.
+- [x] Installed **Hermes Agent `v1.1.2` (`d8778557d325`, `stable`)** natively to **`D:\Hermes`** (`-SkipBrowser -SkipComputerUse -NoGatewayService -NonInteractive`).
+- [x] Verified `D:\Hermes\bin\hermes.exe --version` and `hermes doctor` (Python `3.14.9`, SQLite `3.53.1`, 43 bundled skills, `config.yaml` v61, `SOUL.md`, `.env`).
+- [x] Actual footprint: **`3.36 GB`** on `D:` (**59.80 GB free** remaining on `D:`, **27.61 GB** on `C:`).
 
 ### Step 2: Configure Model Provider & Secrets
 - [ ] Obtain API key from chosen provider (kept private — **never paste API keys into chat logs or Git**).
