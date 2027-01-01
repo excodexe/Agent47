@@ -6,6 +6,24 @@ All notable, verified milestones and documentation changes are recorded here in 
 
 ## [Unreleased] — Phase 0 Complete
 
+### `2027-01-01` — Phase 1: Gemini API & Telegram Gateway Verified Live
+
+#### Verified (Read-Only Check — No Secrets Printed)
+- `D:\Hermes\.env` now has `GOOGLE_API_KEY`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALLOWED_USERS` (allowlist locked), and `TELEGRAM_HOME_CHANNEL` set.
+- `hermes status` confirmed:
+  - Model: `gemini-3.5-flash-lite` (`provider: "gemini"`, Gemini API key).
+  - Gateway: **running** | Platform: **Telegram** | Jobs: `0`.
+- User sent a live Telegram message and received a reply from Hermes.
+- `D:\Hermes\state.db` created (`651,264 B`). `SOUL.md` (`667 B`) and `config.yaml` (`140,501 B`) present. `memories/MEMORY.md` and `memories/USER.md` not yet created (ready for Phase 2).
+- Free space: `D:` `60.86 GB`, `C:` `25.23 GB`, `F:` `772.32 GB`.
+
+#### Remaining for Phase 1 Close-Out
+- Safe read-only tool-calling test via Telegram.
+- Gateway stop/restart verification.
+- First backup snapshot of ORBIT + Hermes non-secret config to `F:\ORBIT_Backups\`.
+
+---
+
 ### `2026-12-28` — Phase 1 Step 1: Hermes Agent v1.1.2 Installed
 
 #### Added

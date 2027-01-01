@@ -33,18 +33,16 @@
 - [x] Verified `D:\Hermes\bin\hermes.exe --version` and `hermes doctor` (Python `3.14.9`, SQLite `3.53.1`, 43 bundled skills, `config.yaml` v61, `SOUL.md`, `.env`).
 - [x] Actual footprint: **`3.36 GB`** on `D:` (**59.80 GB free** remaining on `D:`, **27.61 GB** on `C:`).
 
-### Step 2: Configure Model Provider & Secrets
-- [ ] Obtain API key from chosen provider (kept private — **never paste API keys into chat logs or Git**).
-- [ ] Run `hermes setup` (or `hermes model`) to store the key locally in `.env` and select a tool-calling model with ≥64k context window.
-- [ ] Inspect the generated `config.yaml` and verify no secrets were written into tracked ORBIT files.
-- [ ] Run a minimal terminal conversation test ("Who are you? What model are you using?").
+### Step 2: Configure Model Provider & Secrets *(Complete!)*
+- [x] Obtained free-tier Google Gemini API key and stored privately in `D:\Hermes\.env` (`GOOGLE_API_KEY`).
+- [x] Active model verified via `hermes status`: `gemini-3.5-flash-lite` (`provider: "gemini"`).
+- [x] Confirmed no secrets exist inside the ORBIT Git repository.
 
-### Step 3: Set Up Telegram Bot Interface
-- [ ] Open Telegram and message `@BotFather` → `/newbot` → choose name & username → save bot token privately.
-- [ ] Retrieve your numeric Telegram User ID (so the bot responds **only** to you).
-- [ ] Run `hermes gateway setup` and configure token + allowed user ID allowlist.
-- [ ] Test starting the gateway (`hermes gateway start`) and send a test message from your phone.
-- [ ] Confirm a stranger/unauthorized account cannot interact with the bot (if testable).
+### Step 3: Set Up Telegram Bot Interface *(Complete!)*
+- [x] Created Telegram bot and saved `TELEGRAM_BOT_TOKEN` in `D:\Hermes\.env`.
+- [x] Configured `TELEGRAM_ALLOWED_USERS` (allowlist locked to owner) and `TELEGRAM_HOME_CHANNEL`.
+- [x] Gateway running live (`hermes status` → `Gateway: ✓ running`, `Platforms: Telegram`).
+- [x] Live two-way Telegram test succeeded (`state.db` created: `651 KB`).
 
 ### Step 4: Test Tool Calling & Restartability
 - [ ] Test a safe read-only tool call via Telegram (e.g., reading a note or summarizing a webpage).

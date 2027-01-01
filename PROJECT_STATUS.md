@@ -1,8 +1,8 @@
 # ORBIT — Project Status
 
-> **Current Phase:** Phase 1 — Basic AI Assistant (Hermes Installed; Awaiting Gemini API + Telegram Setup)
-> **Next Milestone:** Configure Google Gemini API key + Telegram Bot token (run locally by user) & test conversation + restart
-> **Last Verified:** `2026-12-28`
+> **Current Phase:** Phase 1 — Nearly Complete (Gemini + Telegram Live & Verified!) → Ready for Phase 2
+> **Next Milestone:** Quick Phase 1 tool-call + restart test, then **Phase 2: ORBIT Memory & Knowledge Base** (`SOUL.md` + `brain/` Markdown files + cross-session recall)
+> **Last Verified:** `2027-01-01`
 
 ---
 
@@ -19,6 +19,8 @@
 - [x] Created external storage folders: `F:\ORBIT_Backups\` and `F:\ORBIT_Data\`.
 - [x] **Hermes Agent `v1.1.2` (`d8778557d325`, `stable`) installed natively to `D:\Hermes`** (`D:\Hermes\bin\hermes.exe`, added to user `PATH`) with `-SkipBrowser -SkipComputerUse -NoGatewayService`.
 - [x] Verified with `hermes doctor`: Python `3.14.9`, SQLite `3.53.1`, OpenAI SDK `2.54.0`, `config.yaml` (v61), `.env`, `SOUL.md`, `memories/`, `cron/`, `sessions/`, `logs/`, 43 bundled skills, 0 active security advisories.
+- [x] **Google Gemini API configured & verified:** `GOOGLE_API_KEY` set in `D:\Hermes\.env` (never committed), active model `gemini-3.5-flash-lite` (`provider: "gemini"`).
+- [x] **Telegram Gateway live & secured:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALLOWED_USERS`, and `TELEGRAM_HOME_CHANNEL` all set in `D:\Hermes\.env`. Two-way Telegram message/reply verified; `D:\Hermes\state.db` created (`651 KB`).
 
 ---
 
@@ -27,7 +29,7 @@
 | Phase | Goal | Deliverable | Status |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Environment verification | Verified system baseline & docs | **Complete** |
-| **Phase 1** | Basic AI assistant | Hermes + cloud LLM + Telegram bot working & restartable | **In progress** (Hermes installed; API key + Telegram pending) |
+| **Phase 1** | Basic AI assistant | Hermes + cloud LLM + Telegram bot working & restartable | **In progress (90%)** — Gemini + Telegram live; tool-call & restart test left |
 | **Phase 2** | Memory | ORBIT Markdown KB + Hermes memory sync + SQLite where needed | Not started |
 | **Phase 3** | Tasks & reminders | Deadlines, priorities, cron reminders, daily brief, weekly review | Not started |
 | **Phase 4** | Skills | Custom ORBIT `SKILL.md` skills, GitHub/doc research workflows | Not started |
@@ -43,12 +45,10 @@
 - **CPU:** AMD Ryzen 7 5800HS (8C / 16T)
 - **RAM:** 23.41 GB usable (~5.17 GB free during audit; ~18.24 GB occupied by normal background usage)
 - **GPU:** NVIDIA GeForce GTX 1650 — 4096 MiB VRAM (Driver `621.47`, CUDA UMD `13.5`, 65°C idle)
-- **Drives (Re-verified `2026-12-28` after Hermes install):**
-  - `C:` NVMe SSD (OS) — **27.61 GB free** / 238.10 GB
-  - `D:` NVMe SSD (Workspace + `D:\Hermes`) — **59.80 GB free** / 215.64 GB *(Hermes occupies `3.36 GB`)*
-  - `E:` USB SSD (`cablet MD202`) — **44.11 GB free** / 232.20 GB
-  - `F:` USB HDD (`WD Elements 25A2`) — **804.96 GB free** / 931.48 GB *(`F:\ORBIT_Backups\`, `F:\ORBIT_Data\` ready)*
-  - `G:` USB HDD (`WD Elements 2621`) — **548.71 GB free** / 931.48 GB *(secondary external HDD)*
+- **Drives (Re-verified `2027-01-01`):**
+  - `C:` NVMe SSD (OS) — **25.23 GB free** / 238.10 GB
+  - `D:` NVMe SSD (Workspace + `D:\Hermes`) — **60.86 GB free** / 215.64 GB
+  - `F:` USB HDD (`WD Elements 25A2`) — **772.32 GB free** / 931.48 GB *(`F:\ORBIT_Backups\`, `F:\ORBIT_Data\` ready)*
 - **Tools installed:** Python `3.13.5`, pip `25.2`, Git `2.54.0`, Node `v22.16.0`, npm `11.12.1`, VS Code `1.141.0`, WSL engine `2.5.9.0` (no distro installed), Winget `v1.30.320`, `curl`.
 - **Tools missing:** `uv`, `gh`, `pnpm`, `docker`, `ollama`, PowerShell 7 (`pwsh`), WSL Linux distro.
 
@@ -76,8 +76,10 @@
 - [x] **Version control:** Connect a **private** GitHub repository to push updates (`.gitignore` + local `git init` ready).
 - [x] **Hermes Agent install:** Installed `v1.1.2` (`d8778557d325`) natively at `D:\Hermes`.
 - [x] **GitHub push:** Connected as `excodexe` and pushed `main` to `https://github.com/excodexe/Agent47.git`.
-- [ ] **Gemini API setup (user action — keep secret local!):** Run `hermes setup` or `hermes model` in a new PowerShell window to configure `GEMINI_API_KEY` in `D:\Hermes\.env`.
-- [ ] **Telegram gateway setup (user action):** Create bot via `@BotFather`, note your numeric Telegram user ID, install Telegram extra if prompted (`python-telegram-bot` was reported missing by `hermes doctor`), and run `hermes gateway setup`.
+- [x] **Gemini API setup:** `GOOGLE_API_KEY` set; active model `gemini-3.5-flash-lite`.
+- [x] **Telegram gateway setup:** Running live; `TELEGRAM_ALLOWED_USERS` & `TELEGRAM_HOME_CHANNEL` configured.
+- [ ] **Phase 1 closing tests:** Test 1 safe read-only tool call via Telegram + verify gateway stops/restarts cleanly.
+- [ ] **Phase 2 next:** Customize `D:\Hermes\SOUL.md` for ORBIT identity/safety rules, create `brain/` Markdown knowledge base, test cross-session memory recall, and take first backup to `F:\ORBIT_Backups\`.
 
 ---
 
