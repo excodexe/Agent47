@@ -1,8 +1,8 @@
 # ORBIT — Project Status
 
-> **Current Phase:** Phase 2 — Memory & Identity (Built & Backed Up; Awaiting Telegram Cross-Session Recall Test)
-> **Next Milestone:** Run 2-minute cross-session memory test on Telegram → start **Phase 3: Tasks, Deadlines & Reminders**
-> **Last Verified:** `2027-01-01`
+> **Current Phase:** Phase 2 — Complete! → Ready for **Phase 3: Tasks, Deadlines, Reminders & Briefings**
+> **Next Milestone:** Create `tasks/active.md` & `tasks/completed.md`, update `SOUL.md`/`MEMORY.md` task conventions, configure Hermes `cron` reminders/briefings
+> **Last Verified:** `2027-01-02`
 
 ---
 
@@ -25,6 +25,7 @@
 - [x] **ORBIT `brain/` created:** Human-editable Markdown KB (`USER.md`, `MEMORY.md`, `PREFERENCES.md`, `GOALS.md`, `PROJECTS.md`).
 - [x] **ORBIT identity & Hermes memory seeded:** Original `SOUL.md` & `MEMORY.md` backed up to `F:\ORBIT_Backups\pre-phase2-2027-01-01\`. Customized `D:\Hermes\SOUL.md` (`1,543 chars`) with ORBIT persona + strict Read/Prepare/Execute approval rules. Seeded `D:\Hermes\memories\USER.md` (`779 / 1,375 chars`) and `MEMORY.md` (`1,065 / 2,200 chars`, preserving Hermes's existing line).
 - [x] **First backup snapshot taken:** `F:\ORBIT_Backups\2027-01-01_phase2\` (ORBIT workspace excl. `.git` + non-secret Hermes configs + consistent SQLite snapshot of `state.db`; `.env` explicitly excluded).
+- [x] **Phase 2 cross-session memory verified:** After `/new` on Telegram, ORBIT accurately recalled its identity, `D:`/`F:` storage rules, and delete-approval rule, AND read `brain/PROJECTS.md` on demand to list all 6 planned domains.
 
 ---
 
@@ -34,8 +35,8 @@
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Environment verification | Verified system baseline & docs | **Complete** |
 | **Phase 1** | Basic AI assistant | Hermes + cloud LLM + Telegram bot working & restartable | **Complete** |
-| **Phase 2** | Memory | ORBIT Markdown KB + Hermes memory sync + SQLite where needed | **In progress (90%)** — built & backed up; cross-session Telegram test left |
-| **Phase 3** | Tasks & reminders | Deadlines, priorities, cron reminders, daily brief, weekly review | Not started |
+| **Phase 2** | Memory | ORBIT Markdown KB + Hermes memory sync + SQLite where needed | **Complete** |
+| **Phase 3** | Tasks & reminders | Deadlines, priorities, cron reminders, daily brief, weekly review | **Ready to start** |
 | **Phase 4** | Skills | Custom ORBIT `SKILL.md` skills, GitHub/doc research workflows | Not started |
 | **Phase 5** | Automation | n8n, calendar, email, webhooks, recurring workflows | Not started |
 | **Phase 6** | Advanced intelligence | Model routing, tiny local model, doc intelligence, semantic search | Not started |
@@ -84,8 +85,8 @@
 - [x] **Telegram gateway setup:** Running live; `TELEGRAM_ALLOWED_USERS` & `TELEGRAM_HOME_CHANNEL` configured.
 - [x] **Phase 1 closing tests:** Read-only tool-calling test + clean gateway stop/restart reconnection test both passed.
 - [x] **Phase 2 setup & first backup:** `SOUL.md`, `brain/`, `D:\Hermes\memories\`, and `F:\ORBIT_Backups\2027-01-01_phase2\` complete.
-- [ ] **Phase 2 closing test (user action):** Restart Hermes gateway (or send `/new` on Telegram) so it loads the updated `SOUL.md` and `memories/`, then verify cross-session recall.
-- [ ] **Phase 3 next:** Tasks (`tasks/active.md`, `tasks/completed.md`), deadlines, priorities, Hermes `cron` reminders, daily briefing, and weekly review.
+- [x] **Phase 2 closing test:** Fresh `/new` Telegram session verified memory recall + on-demand `brain/PROJECTS.md` read.
+- [ ] **Phase 3 next (awaiting schedule preference):** Create `tasks/active.md` & `tasks/completed.md`, wire task-management rules into `MEMORY.md`, and set up Hermes `cron` daily briefing + weekly review delivered to `TELEGRAM_HOME_CHANNEL`.
 
 ---
 

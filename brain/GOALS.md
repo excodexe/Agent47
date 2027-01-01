@@ -6,7 +6,7 @@
 ## Active ORBIT Milestones
 - [x] **Phase 0:** Environment verification & core documentation system.
 - [x] **Phase 1:** Working Gemini + Telegram assistant with tool calling & clean restart.
-- [ ] **Phase 2:** Persistent memory, ORBIT persona (`SOUL.md`), `brain/` KB, cross-session recall, and backup routine.
+- [x] **Phase 2:** Persistent memory, ORBIT persona (`SOUL.md`), `brain/` KB, cross-session recall, and backup routine.
 - [ ] **Phase 3:** Tasks, deadlines, reminders, daily briefings, and weekly reviews.
 - [ ] **Phase 4:** Custom ORBIT skills (`SKILL.md`) for priority domains & research workflows.
 - [ ] **Phase 5:** Controlled automation (n8n, calendar, email, webhooks).

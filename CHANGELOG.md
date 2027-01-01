@@ -6,6 +6,16 @@ All notable, verified milestones and documentation changes are recorded here in 
 
 ## [Unreleased] — Phase 0 Complete
 
+### `2027-01-02` — Phase 2 Completed (Cross-Session Memory Verified)
+
+#### Verified
+- Sent `/new` (fresh session) on Telegram and passed both tests:
+  1. **Memory recall (`SOUL.md` + `USER.md` + `MEMORY.md`):** ORBIT accurately recalled identity, `D:`/`F:` storage rules (incl. no live SQLite DBs on USB `F:`), and explicit delete-approval safety rule.
+  2. **On-demand `brain/` read:** ORBIT read `brain/PROJECTS.md` and listed all 6 planned domains.
+- Phase 2 is complete; ready to begin Phase 3 (tasks, reminders, daily briefing, weekly review).
+
+---
+
 ### `2027-01-01` — Phase 1 Completed & Phase 2 Memory/Identity Built
 
 #### Verified (Phase 1 Close-Out)
