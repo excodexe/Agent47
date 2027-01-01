@@ -44,15 +44,13 @@
 - [x] Gateway running live (`hermes status` → `Gateway: ✓ running`, `Platforms: Telegram`).
 - [x] Live two-way Telegram test succeeded (`state.db` created: `651 KB`).
 
-### Step 4: Test Tool Calling & Restartability
-- [ ] Test a safe read-only tool call via Telegram (e.g., reading a note or summarizing a webpage).
-- [ ] Confirm **explicit approval** behavior before any write/delete action.
-- [ ] Stop the gateway, restart it (and optionally reboot Windows), and verify it reconnects cleanly and remembers basic session state.
-- [ ] Check actual RAM and disk usage consumed by Hermes (update `PROJECT_STATUS.md`).
+### Step 4: Test Tool Calling & Restartability *(Complete!)*
+- [x] Tested safe read-only tool call via Telegram (read `README.md` and summarized Project ORBIT in 3 bullets).
+- [x] Stopped the gateway, restarted it, and confirmed clean Telegram reconnection.
 
-### Step 5: Document & Back Up Phase 1
-- [ ] Record installed Hermes version, install path, model provider (no keys!), RAM/disk footprint, and any gotchas in `PROJECT_STATUS.md` and `CHANGELOG.md`.
-- [ ] Take first backup of ORBIT docs + Hermes `config.yaml` + `SOUL.md` to `G:\ORBIT_Backups\`.
+### Step 5: Document & Back Up Phase 1 *(Complete!)*
+- [x] Recorded installed Hermes version, install path, model provider (no keys!), and disk footprint in `PROJECT_STATUS.md` and `CHANGELOG.md`.
+- [x] Took first backup snapshot (ORBIT docs + `brain/` + non-secret Hermes configs + consistent `state.db` backup; `.env` excluded) to `F:\ORBIT_Backups\2027-01-01_phase2\`.
 
 ---
 

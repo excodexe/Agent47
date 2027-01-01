@@ -84,7 +84,8 @@ Hermes maintains its own home directory (`%LOCALAPPDATA%\hermes` on Native Windo
 ### Decision
 Define strict authority boundaries (detailed in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)):
 - **ORBIT workspace (`d:\Anti gravity\Agent 47 - Orbit`):** Authoritative human-edited documentation, long-form knowledge base, project notes, and custom `SKILL.md` sources (version-controlled in private Git).
-- **Hermes runtime home:** Authoritative runtime config (`config.yaml`), secrets (`.env`), session transcript DB (`state.db`), and concise auto-injected prompt memories (`memories/USER.md`, `memories/MEMORY.md`).
+- **Hermes runtime home (`D:\Hermes`):** Authoritative runtime config (`config.yaml`), secrets (`.env`), session transcript DB (`state.db`), and concise auto-injected prompt memories (`memories/USER.md` ≤ `1,375` chars, `memories/MEMORY.md` ≤ `2,200` chars — verified in `v1.1.2`).
+- Note: `memory.write_approval` is **not** a config key in Hermes `v1.1.2`; approval discipline is enforced via `SOUL.md` safety rules plus keeping `brain/` version-controlled in Git.
 - No vector database (Chroma/Qdrant) until plain Markdown + FTS5 proves insufficient (Phase 6).
 
 ---

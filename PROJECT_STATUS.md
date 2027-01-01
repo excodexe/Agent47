@@ -1,7 +1,7 @@
 # ORBIT — Project Status
 
-> **Current Phase:** Phase 1 — Nearly Complete (Gemini + Telegram Live & Verified!) → Ready for Phase 2
-> **Next Milestone:** Quick Phase 1 tool-call + restart test, then **Phase 2: ORBIT Memory & Knowledge Base** (`SOUL.md` + `brain/` Markdown files + cross-session recall)
+> **Current Phase:** Phase 2 — Memory & Identity (Built & Backed Up; Awaiting Telegram Cross-Session Recall Test)
+> **Next Milestone:** Run 2-minute cross-session memory test on Telegram → start **Phase 3: Tasks, Deadlines & Reminders**
 > **Last Verified:** `2027-01-01`
 
 ---
@@ -20,7 +20,11 @@
 - [x] **Hermes Agent `v1.1.2` (`d8778557d325`, `stable`) installed natively to `D:\Hermes`** (`D:\Hermes\bin\hermes.exe`, added to user `PATH`) with `-SkipBrowser -SkipComputerUse -NoGatewayService`.
 - [x] Verified with `hermes doctor`: Python `3.14.9`, SQLite `3.53.1`, OpenAI SDK `2.54.0`, `config.yaml` (v61), `.env`, `SOUL.md`, `memories/`, `cron/`, `sessions/`, `logs/`, 43 bundled skills, 0 active security advisories.
 - [x] **Google Gemini API configured & verified:** `GOOGLE_API_KEY` set in `D:\Hermes\.env` (never committed), active model `gemini-3.5-flash-lite` (`provider: "gemini"`).
-- [x] **Telegram Gateway live & secured:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALLOWED_USERS`, and `TELEGRAM_HOME_CHANNEL` all set in `D:\Hermes\.env`. Two-way Telegram message/reply verified; `D:\Hermes\state.db` created (`651 KB`).
+- [x] **Telegram Gateway live & secured:** `TELEGRAM_BOT_TOKEN`, `TELEGRAM_ALLOWED_USERS`, and `TELEGRAM_HOME_CHANNEL` all set in `D:\Hermes\.env`.
+- [x] **Phase 1 fully verified:** Read-only tool-calling test (Telegram read & summarized `README.md`) and clean gateway stop/restart reconnection test both passed.
+- [x] **ORBIT `brain/` created:** Human-editable Markdown KB (`USER.md`, `MEMORY.md`, `PREFERENCES.md`, `GOALS.md`, `PROJECTS.md`).
+- [x] **ORBIT identity & Hermes memory seeded:** Original `SOUL.md` & `MEMORY.md` backed up to `F:\ORBIT_Backups\pre-phase2-2027-01-01\`. Customized `D:\Hermes\SOUL.md` (`1,543 chars`) with ORBIT persona + strict Read/Prepare/Execute approval rules. Seeded `D:\Hermes\memories\USER.md` (`779 / 1,375 chars`) and `MEMORY.md` (`1,065 / 2,200 chars`, preserving Hermes's existing line).
+- [x] **First backup snapshot taken:** `F:\ORBIT_Backups\2027-01-01_phase2\` (ORBIT workspace excl. `.git` + non-secret Hermes configs + consistent SQLite snapshot of `state.db`; `.env` explicitly excluded).
 
 ---
 
@@ -29,8 +33,8 @@
 | Phase | Goal | Deliverable | Status |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Environment verification | Verified system baseline & docs | **Complete** |
-| **Phase 1** | Basic AI assistant | Hermes + cloud LLM + Telegram bot working & restartable | **In progress (90%)** — Gemini + Telegram live; tool-call & restart test left |
-| **Phase 2** | Memory | ORBIT Markdown KB + Hermes memory sync + SQLite where needed | Not started |
+| **Phase 1** | Basic AI assistant | Hermes + cloud LLM + Telegram bot working & restartable | **Complete** |
+| **Phase 2** | Memory | ORBIT Markdown KB + Hermes memory sync + SQLite where needed | **In progress (90%)** — built & backed up; cross-session Telegram test left |
 | **Phase 3** | Tasks & reminders | Deadlines, priorities, cron reminders, daily brief, weekly review | Not started |
 | **Phase 4** | Skills | Custom ORBIT `SKILL.md` skills, GitHub/doc research workflows | Not started |
 | **Phase 5** | Automation | n8n, calendar, email, webhooks, recurring workflows | Not started |
@@ -78,8 +82,10 @@
 - [x] **GitHub push:** Connected as `excodexe` and pushed `main` to `https://github.com/excodexe/Agent47.git`.
 - [x] **Gemini API setup:** `GOOGLE_API_KEY` set; active model `gemini-3.5-flash-lite`.
 - [x] **Telegram gateway setup:** Running live; `TELEGRAM_ALLOWED_USERS` & `TELEGRAM_HOME_CHANNEL` configured.
-- [ ] **Phase 1 closing tests:** Test 1 safe read-only tool call via Telegram + verify gateway stops/restarts cleanly.
-- [ ] **Phase 2 next:** Customize `D:\Hermes\SOUL.md` for ORBIT identity/safety rules, create `brain/` Markdown knowledge base, test cross-session memory recall, and take first backup to `F:\ORBIT_Backups\`.
+- [x] **Phase 1 closing tests:** Read-only tool-calling test + clean gateway stop/restart reconnection test both passed.
+- [x] **Phase 2 setup & first backup:** `SOUL.md`, `brain/`, `D:\Hermes\memories\`, and `F:\ORBIT_Backups\2027-01-01_phase2\` complete.
+- [ ] **Phase 2 closing test (user action):** Restart Hermes gateway (or send `/new` on Telegram) so it loads the updated `SOUL.md` and `memories/`, then verify cross-session recall.
+- [ ] **Phase 3 next:** Tasks (`tasks/active.md`, `tasks/completed.md`), deadlines, priorities, Hermes `cron` reminders, daily briefing, and weekly review.
 
 ---
 

@@ -6,6 +6,26 @@ All notable, verified milestones and documentation changes are recorded here in 
 
 ## [Unreleased] — Phase 0 Complete
 
+### `2027-01-01` — Phase 1 Completed & Phase 2 Memory/Identity Built
+
+#### Verified (Phase 1 Close-Out)
+- Tool-calling test passed via Telegram: ORBIT read `D:\Anti gravity\Agent 47 - Orbit\README.md` and returned an accurate 3-bullet summary.
+- Restartability test passed: stopped gateway, restarted cleanly, reconnected to Telegram without errors.
+
+#### Added (Phase 2)
+- Created human-editable ORBIT knowledge base under [brain/](brain/):
+  - `brain/USER.md`, `brain/MEMORY.md`, `brain/PREFERENCES.md`, `brain/GOALS.md`, `brain/PROJECTS.md`.
+- Backed up original `SOUL.md` and `MEMORY.md` to `F:\ORBIT_Backups\pre-phase2-2027-01-01\`.
+- Customized `D:\Hermes\SOUL.md` (`1,543 chars`) with ORBIT identity, plain-English/concise style, `brain/` pointer, and strict **Read / Prepare / Execute** approval rules.
+- Seeded `D:\Hermes\memories\USER.md` (`779 / 1,375 chars`) and `D:\Hermes\memories\MEMORY.md` (`1,065 / 2,200 chars`, preserving Hermes's original line).
+- Took first backup snapshot at `F:\ORBIT_Backups\2027-01-01_phase2\` (ORBIT workspace excl. `.git` + non-secret Hermes configs + consistent SQLite snapshot of `state.db` via `sqlite3.backup()`; `.env` explicitly excluded).
+
+#### Verified (Hermes v1.1.2 Config)
+- `memory_enabled: true`, `user_profile_enabled: true`, `memory_char_limit: 2200`, `user_char_limit: 1375`, `nudge_interval: 10`.
+- Confirmed `memory.write_approval` is **not** a supported key in `v1.1.2` `config.yaml`; enforced via `SOUL.md` rules and Git-tracked `brain/` source of truth instead.
+
+---
+
 ### `2027-01-01` — Phase 1: Gemini API & Telegram Gateway Verified Live
 
 #### Verified (Read-Only Check — No Secrets Printed)
